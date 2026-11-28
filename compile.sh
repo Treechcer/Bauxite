@@ -1,7 +1,7 @@
 #TODO?: do this in make
 
-gcc $(find . -name "*.c") -lraylib -o game/bauxite
+gcc $(find . -name "*.c") -lraylib -o bauxite/bauxite
 
-./game/bauxite
+./bauxite/bauxite
 
-rm game/bauxite
+rm bauxite/bauxite

@@ -3,12 +3,13 @@
 #include "pipeline/draw.h"
 #include "pipeline/update.h"
 #include "pipeline/load.h"
+#include "game/game.h"
 
 int main(void)
 {
-    const int screenWidth = SCREEN_480p_X, screenHeight = SCREEN_480p_Y;
+    void initGame();
 
-    InitWindow(screenWidth, screenHeight, "Bauxite");
+    InitWindow(game.screenWidth, game.screenHeight, "Bauxite");
 
     SetTargetFPS(60);
 
