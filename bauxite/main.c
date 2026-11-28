@@ -14,12 +14,13 @@ int main(void)
     SetTargetFPS(60);
 
     load();
+    DisableCursor();
 
     // Main game loop
     while (!WindowShouldClose()) 
     {
         //update
-        update();
+        update(GetFrameTime());
 
         //draw
         draw();

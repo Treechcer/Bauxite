@@ -3,10 +3,15 @@
 
 #include "../levels/levelLoader.h"
 
+typedef struct{
+    float mouseSensitivity;
+} settings;
+
 typedef struct {
     const int screenWidth;
     const int screenHeight;
     dynamicLevelU currentLevel;
+    settings settings;
 } gameData;
 
 void initGame();

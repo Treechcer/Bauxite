@@ -8,6 +8,7 @@ typedef struct {
 } player;
 
 void loadPlayer();
+void updatePlayer(float dt);
 
 extern player playerData;
 
