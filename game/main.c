@@ -2,6 +2,7 @@
 #include "data/macros.h"
 #include "pipeline/draw.h"
 #include "pipeline/update.h"
+#include "pipeline/load.h"
 
 int main(void)
 {
@@ -10,6 +11,8 @@ int main(void)
     InitWindow(screenWidth, screenHeight, "Bauxite");
 
     SetTargetFPS(60);
+
+    load();
 
     // Main game loop
     while (!WindowShouldClose()) 
