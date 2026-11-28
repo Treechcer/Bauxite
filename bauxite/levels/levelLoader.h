@@ -3,6 +3,7 @@
 
 #include "raylib.h"
 #include "../libs/dynamicArrays.h"
+#include "../data/object.h"
 
 typedef enum{
     CUBE = 1,
@@ -13,9 +14,7 @@ typedef struct {
     unitType unitType;
     Vector3 position;
     Color color;
-    float width;
-    float height;
-    float length;
+    oSize oSize;
     int enabled; //for more dynamic level design?
 } levelUnit;
 

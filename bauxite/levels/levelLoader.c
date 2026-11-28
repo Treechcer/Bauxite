@@ -13,9 +13,21 @@ dynamicLevelU loadLevel(){
     unit.unitType = CUBE;
     unit.enabled = 1;
 
-    unit.height = 2;
-    unit.width = 2;
-    unit.length = 2;
+    unit.oSize.height = 2;
+    unit.oSize.width = 2;
+    unit.oSize.length = 2;
+
+    DYN_PUSH(unit, lvl);
+
+    unit;
+    unit.position = (Vector3){2, 0, 0};
+    unit.color = PURPLE;
+    unit.unitType = CUBE;
+    unit.enabled = 1;
+
+    unit.oSize.height = 2;
+    unit.oSize.width = 2;
+    unit.oSize.length = 2;
 
     DYN_PUSH(unit, lvl);
 
