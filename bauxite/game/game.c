@@ -22,7 +22,8 @@ void initGameData(){
             game.canvas[x][y] = 0;
         }
     }
-
+    
+    /*
     game.canvas[2][5] = 1;
     game.canvas[2][6] = 1;
 
@@ -36,4 +37,5 @@ void initGameData(){
     game.canvas[3][10] = 1;
     game.canvas[2][10] = 1;
     game.canvas[1][10] = 1;
+    */
 }

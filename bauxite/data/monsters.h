@@ -2,16 +2,17 @@
 #define __MONSTERS__H__
 
 #include "../libs/dynamicArrays.h"
+#define MAXCANVAS 16
 
-typedef enum monsterTier{
+typedef enum {
     EGG = 0,
     BABY,
     YOUNGLING,
-};
+} monsterTier;
 
 typedef struct {
     monsterTier monsterTier;
-    int canvas[16][16];
+    int canvas[MAXCANVAS][MAXCANVAS];
 } monsterPart;
 
 STRUCT_DYNAMIC_ARR_MACRO(monsterPart, dynamicPart)
@@ -19,6 +20,14 @@ STRUCT_DYNAMIC_ARR_MACRO(monsterPart, dynamicPart)
 typedef struct {
     dynamicPart dynamicPart;
     monsterTier maxTier;
+    int id;
+    char* name;
 } monster;
+
+STRUCT_DYNAMIC_ARR_MACRO(monster, dynamicMonster)
+
+extern dynamicMonster monsters;
+
+void initMonsters(void);
 
 #endif  //!__MONSTERS__H__

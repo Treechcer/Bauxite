@@ -2,11 +2,26 @@
 #include <math.h>
 #include "raylib.h"
 #include "../game/game.h"
+#include "../data/monsters.h"
+#include "../player/player.h"
+
+void drawDot(int x, int y, Color col){
+    if (x < 0 || y < 0 || x > CANVAS_X_SIZE || y > CANVAS_Y_SIZE){
+        return;
+    }
+    DrawRectangle(game.screenData.bonusOffset + x * game.screenData.pointPixelSize + (x + 1) * game.screenData.pointoffset, (y + 1) * game.screenData.pointPixelSize + y * game.screenData.pointoffset, game.screenData.pointPixelSize, game.screenData.pointPixelSize, col);
+}
 
 void drawDots(){
     for (int x = 0; x < game.screenData.poinCountX; x++){
         for (int y = 0; y < game.screenData.poinCountY; y++){
-            DrawRectangle(game.screenData.bonusOffset + x * game.screenData.pointPixelSize + (x + 1) * game.screenData.pointoffset, (y + 1) * game.screenData.pointPixelSize + y * game.screenData.pointoffset, game.screenData.pointPixelSize, game.screenData.pointPixelSize, (game.canvas[x][y] == 1) ? GRAY : WHITE);
+            drawDot(x, y, (game.canvas[x][y] == 1) ? GRAY : WHITE);
+        }
+    }
+
+    for (int x = 0; x < MAXCANVAS; x++){
+        for (int y = 0; y < MAXCANVAS; y++){
+            drawDot(x + player.monsterX, y + player.monsterY, (monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].canvas[x][y] == 1) ? GRAY : WHITE);
         }
     }
 }

@@ -1,3 +1,4 @@
+---@diagnostic disable: undefined-global
 --hopefully works I dont want to write thsi again
 
 spr = app.activeSprite
