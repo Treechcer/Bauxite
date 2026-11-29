@@ -1,3 +1,4 @@
+---@diagnostic disable: undefined-global
 --hopefully works I dont want to write thsi again
 
 spr = app.activeSprite
@@ -32,16 +33,14 @@ if #arrSubLevel > 0 then
 end
 output=""
 --print("{")
+
 output=output.."{\n"
 for index, value in ipairs(arr) do
     str=""
-    for index_, value_ in ipairs(value) do
-        if index_ < #value then
-            str= str..value_..", "
-        else
-            str= str..value_
-        end
+    for Index=1, #value do
+        str= str..value[Index]..", "
     end
+    
     if index < #arr then
         --print("{"..str.."},")
         output=output.."    {"..str.."},\n"
