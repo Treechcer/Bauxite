@@ -1,4 +1,3 @@
----@diagnostic disable: undefined-global
 --hopefully works I dont want to write thsi again
 
 spr = app.activeSprite
@@ -21,7 +20,7 @@ for pixel in img:pixels() do
         arrSubLevel = {}
     end
 
-    if app.pixelColor.rgbaA(pixel()) == 0 then
+    if app.pixelColor.rgbaA(pixel()) == 0 or (app.pixelColor.rgbaR(pixel()) == 0 and app.pixelColor.rgbaG(pixel()) == 0 and app.pixelColor.rgbaB(pixel()) == 0 and app.pixelColor.rgbaA(pixel()) == 255) then
         table.insert(arrSubLevel, 0)
     else
         table.insert(arrSubLevel, 1)
