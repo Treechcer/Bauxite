@@ -1,5 +1,29 @@
 #ifndef __GAME__H__
 #define __GAME__H__
 
+#include "raylib.h"
+
+#define CANVAS_X_SIZE 24
+#define CANVAS_Y_SIZE 24
+#define CANVAS_DROP_PX 20
+
+typedef struct {
+    struct {
+        int screenWidth;
+        int screenheight;
+
+        //"dots" or points even
+        int poinCountX;
+        int poinCountY;
+        int pointPixelSize; //length
+        int pointoffset;
+        int bonusOffset; // does not stack, is just X offset
+    } screenData;
+    int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
+} gameData;
+
+extern gameData game;
+
+void initGameData();
 
 #endif  //!__GAME__H__

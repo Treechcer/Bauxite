@@ -7,7 +7,9 @@
 
 int main(void)
 {
-    InitWindow(SCREEN_480p, "Bauxite");
+    initGameData();
+
+    InitWindow(game.screenData.screenWidth, game.screenData.screenWidth, "Bauxite");
 
     SetTargetFPS(60);
 
