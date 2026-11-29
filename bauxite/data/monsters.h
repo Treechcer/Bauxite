@@ -32,5 +32,6 @@ STRUCT_DYNAMIC_ARR_MACRO(monster, dynamicMonster)
 extern dynamicMonster monsters;
 
 void initMonsters(void);
+void updateMonster(float dt);
 
 #endif  //!__MONSTERS__H__

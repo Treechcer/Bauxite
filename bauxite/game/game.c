@@ -4,6 +4,15 @@
 
 gameData game;
 
+void updateGame(float dt){
+    game.timeData += dt;
+    for (int x = 0; x < CANVAS_X_SIZE; x++){
+        for (int y = 0; y < CANVAS_Y_SIZE; y++){
+            game.canvas[x][y] = 0;
+        }
+    }
+}
+
 void initGameData(){
     game.screenData.screenheight = SCREEN_480p_Y;
     game.screenData.screenWidth = SCREEN_480p_X;

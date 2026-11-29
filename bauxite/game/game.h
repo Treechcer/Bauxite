@@ -27,5 +27,6 @@ typedef struct {
 extern gameData game;
 
 void initGameData();
+void updateGame(float dt);
 
 #endif  //!__GAME__H__
