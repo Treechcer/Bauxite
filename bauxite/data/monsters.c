@@ -34,7 +34,9 @@ void initMonsters(){
             {0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, },
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
         },
-        .time = 5
+        .time = 5,
+        .hungerSpeed = 1,
+        .happinessSpeed = 1,
     };
     DYN_PUSH(p, parts)
 
@@ -57,7 +59,9 @@ void initMonsters(){
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
         },
-        .time = 5
+        .time = 5,
+        .hungerSpeed = 1,
+        .happinessSpeed = 1,
     };
     DYN_PUSH(p, parts)
 
@@ -80,7 +84,9 @@ void initMonsters(){
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
         },
-        .time = 5
+        .time = 5,
+        .hungerSpeed = 1,
+        .happinessSpeed = 1,
     };
     DYN_PUSH(p, parts)
 
@@ -103,7 +109,9 @@ void initMonsters(){
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
         },
-        .time = 5
+        .time = 5,
+        .hungerSpeed = 1,
+        .happinessSpeed = 1,
     };
     DYN_PUSH(p, parts)
 

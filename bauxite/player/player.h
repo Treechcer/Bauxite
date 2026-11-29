@@ -10,6 +10,11 @@ typedef struct {
     int monsterX;
     int monsterY;
     float timeWithMonster;
+    int monsterHappiness;
+    int monsterHunger;
+
+    float lastTickHunger;
+    float lastTickHappiness;
 } playerModel;
 
 extern playerModel player;

@@ -19,9 +19,19 @@ void monsterEvolve(){
 
 void playerUpdate(float dt){
     player.timeWithMonster += dt;
+    player.lastTickHunger += dt;
+    player.lastTickHappiness += dt;
 
     if (player.timeWithMonster > monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].time){
         player.timeWithMonster = 0;
         monsterEvolve();
+    }
+    if (player.lastTickHappiness > monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].happinessSpeed){
+        player.lastTickHappiness = 0;
+        player.monsterHappiness -= 1;
+    }
+    if (player.lastTickHunger > monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].hungerSpeed){
+        player.lastTickHunger = 0;
+        player.monsterHunger -= 1;
     }
 }

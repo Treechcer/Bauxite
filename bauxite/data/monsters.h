@@ -16,6 +16,8 @@ typedef struct {
     monsterTier monsterTier;
     int canvas[MAXCANVAS][MAXCANVAS];
     float time;
+    float hungerSpeed; //seconds per tick down
+    float happinessSpeed;
 } monsterPart;
 
 STRUCT_DYNAMIC_ARR_MACRO(monsterPart, dynamicPart)
