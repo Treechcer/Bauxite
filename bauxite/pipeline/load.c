@@ -2,6 +2,5 @@
 #include "../game/game.h"
 
 void load(){
-    initGame();
-    loadPlayer();
+
 }

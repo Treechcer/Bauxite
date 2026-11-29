@@ -7,14 +7,12 @@
 
 int main(void)
 {
-    void initGame();
-
-    InitWindow(game.screenWidth, game.screenHeight, "Bauxite");
+    InitWindow(SCREEN_480p, "Bauxite");
 
     SetTargetFPS(60);
 
     load();
-    DisableCursor();
+    //DisableCursor();
 
     // Main game loop
     while (!WindowShouldClose()) 
