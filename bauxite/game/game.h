@@ -20,6 +20,7 @@ typedef struct {
         int bonusOffset; // does not stack, is just X offset
     } screenData;
     int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
+    float timeData;
 } gameData;
 
 extern gameData game;
