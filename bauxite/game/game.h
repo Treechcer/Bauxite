@@ -17,7 +17,8 @@ typedef struct {
         int poinCountY;
         int pointPixelSize; //length
         int pointoffset;
-        int bonusOffset; // does not stack, is just X offset
+        int bonusOffsetX; // does not stack
+        int bonusOffsetY;
     } screenData;
     int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
     float timeData;

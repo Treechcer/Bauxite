@@ -14,8 +14,11 @@ void initGameData(){
     game.screenData.poinCountX = CANVAS_X_SIZE;
     game.screenData.poinCountY = CANVAS_Y_SIZE;
 
-    game.screenData.bonusOffset = game.screenData.screenWidth - (game.screenData.poinCountX * game.screenData.pointPixelSize + (game.screenData.poinCountX + 1) * game.screenData.pointoffset);
-    game.screenData.bonusOffset /= 2;
+    game.screenData.bonusOffsetX = game.screenData.screenWidth - (game.screenData.poinCountX * game.screenData.pointPixelSize + (game.screenData.poinCountX + 1) * game.screenData.pointoffset);
+    game.screenData.bonusOffsetX /= 2;
+
+    game.screenData.bonusOffsetY = game.screenData.screenheight - (game.screenData.poinCountY * game.screenData.pointPixelSize + (game.screenData.poinCountY + 1) * game.screenData.pointoffset);
+    game.screenData.bonusOffsetY /= -2;
 
     for (int x = 0; x < CANVAS_X_SIZE; x++){
         for (int y = 0; y < CANVAS_Y_SIZE; y++){

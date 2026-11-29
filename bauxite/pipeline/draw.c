@@ -9,7 +9,7 @@ void drawDot(int x, int y, Color col){
     if (x < 0 || y < 0 || x > CANVAS_X_SIZE || y > CANVAS_Y_SIZE){
         return;
     }
-    DrawRectangle(game.screenData.bonusOffset + x * game.screenData.pointPixelSize + (x + 1) * game.screenData.pointoffset, (y + 1) * game.screenData.pointPixelSize + y * game.screenData.pointoffset, game.screenData.pointPixelSize, game.screenData.pointPixelSize, col);
+    DrawRectangle(game.screenData.bonusOffsetX + x * game.screenData.pointPixelSize + (x + 1) * game.screenData.pointoffset, game.screenData.bonusOffsetY + y * game.screenData.pointPixelSize + (y + 1) * game.screenData.pointoffset, game.screenData.pointPixelSize, game.screenData.pointPixelSize, col);
 }
 
 void drawDots(){
