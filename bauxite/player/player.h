@@ -9,10 +9,12 @@ typedef struct {
     monsterTier currentTier;
     int monsterX;
     int monsterY;
+    float timeWithMonster;
 } playerModel;
 
 extern playerModel player;
 
 void initPlayer();
+void playerUpdate(float dt);
 
 #endif  //!__PLAYER__H__

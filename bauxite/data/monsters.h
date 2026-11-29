@@ -8,11 +8,14 @@ typedef enum {
     EGG = 0,
     BABY,
     YOUNGLING,
+    ADULT,
+    TIERTHATSHOULDNEVEHAPPEN,
 } monsterTier;
 
 typedef struct {
     monsterTier monsterTier;
     int canvas[MAXCANVAS][MAXCANVAS];
+    float time;
 } monsterPart;
 
 STRUCT_DYNAMIC_ARR_MACRO(monsterPart, dynamicPart)
