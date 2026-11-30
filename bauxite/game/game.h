@@ -8,6 +8,11 @@
 #define CANVAS_Y_SIZE 24
 #define CANVAS_DROP_PX 20
 
+typedef enum {
+    MAINGAME = 0,
+    TIME,
+} renderState;
+
 typedef struct {
     struct {
         int screenWidth;
@@ -23,6 +28,7 @@ typedef struct {
     } screenData;
     int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
     gameTimeRepresentation gameTime;
+    renderState renderState;
 } gameData;
 
 extern gameData game;
