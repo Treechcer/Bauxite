@@ -2,6 +2,7 @@
 #define __GAME__H__
 
 #include "raylib.h"
+#include "../libs/time.h"
 
 #define CANVAS_X_SIZE 24
 #define CANVAS_Y_SIZE 24
@@ -21,7 +22,7 @@ typedef struct {
         int bonusOffsetY;
     } screenData;
     int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
-    float timeData;
+    gameTimeRepresentation gameTime;
 } gameData;
 
 extern gameData game;
