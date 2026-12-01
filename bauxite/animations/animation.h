@@ -4,6 +4,7 @@
 #include "../libs/dynamicArrays.h"
 
 #define MAX_FRAME_ORDER 32
+#define MAX_ANIMATION_PLAYBACK 32
 
 typedef struct {
     int frame[16][16]; //will this need to be increased?
@@ -23,9 +24,10 @@ typedef struct {
 
 STRUCT_DYNAMIC_ARR_MACRO(animation, dynamicAnimation);
 
-void gamePauseAnimate(animation animation, float dt);
-void noGamePauseAnimate(animation animation, float dt);
+void gamePauseAnimate(int animIndex, float dt);
+void noGamePauseAnimate(int animIndex, float dt);
 void initAnimations();
+void runAnim(float dt);
 
 extern dynamicAnimation animations;
 

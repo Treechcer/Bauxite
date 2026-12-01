@@ -20,7 +20,7 @@ void initPlayer(){
 void monsterEvolve(float dt){
     if (player.currentTier < TIERTHATSHOULDNEVEHAPPEN - 1){
         if (player.currentTier == EGG){
-            noGamePauseAnimate(animations.items[0], dt);
+            noGamePauseAnimate(0, dt);
         }
         player.currentTier++;
     }
