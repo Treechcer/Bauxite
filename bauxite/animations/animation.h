@@ -3,6 +3,8 @@
 
 #include "../libs/dynamicArrays.h"
 
+#define MAX_FRAME_ORDER 32
+
 typedef struct {
     int frame[16][16]; //will this need to be increased?
     float frameTime;
@@ -12,6 +14,7 @@ STRUCT_DYNAMIC_ARR_MACRO(frame, dynamicFrame);
 
 typedef struct {
     dynamicFrame frames;
+    int frameOder[MAX_FRAME_ORDER];
     float currentFrameTime;
     int frameIndex;
     int posX;
