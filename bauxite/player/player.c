@@ -40,7 +40,7 @@ void playerUpdate(float dt){
         player.monsterHunger -= 1;
     }
 
-    if (player.lastMove >= player.timeToMove){
+    if (player.lastMove >= monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].timeToMove && monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].timeToMove > 0){
         if (player.monsterX + 16 >= CANVAS_X_SIZE){
             player.moveDir = LEFT;
         }

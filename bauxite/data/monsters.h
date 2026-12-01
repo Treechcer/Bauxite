@@ -18,6 +18,7 @@ typedef struct {
     float time;
     float hungerSpeed; //seconds per tick down
     float happinessSpeed;
+    float timeToMove;
 } monsterPart;
 
 STRUCT_DYNAMIC_ARR_MACRO(monsterPart, dynamicPart)

@@ -33,6 +33,7 @@ void initMonsters(){
         .time = 5,
         .hungerSpeed = 1,
         .happinessSpeed = 1,
+        .timeToMove = -1,
     };
     DYN_PUSH(p, parts)
 
@@ -58,6 +59,7 @@ void initMonsters(){
         .time = 5,
         .hungerSpeed = 1,
         .happinessSpeed = 1,
+        .timeToMove = 0.5,
     };
     DYN_PUSH(p, parts)
 
@@ -83,6 +85,7 @@ void initMonsters(){
         .time = 5,
         .hungerSpeed = 1,
         .happinessSpeed = 1,
+        .timeToMove = 0.5,
     };
     DYN_PUSH(p, parts)
 
@@ -108,6 +111,7 @@ void initMonsters(){
         .time = 5,
         .hungerSpeed = 1,
         .happinessSpeed = 1,
+        .timeToMove = 0.5,
     };
     DYN_PUSH(p, parts)
 
