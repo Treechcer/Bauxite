@@ -3,6 +3,12 @@
 
 #include "raylib.h"
 #include "../data/monsters.h"
+#include "../libs/time.h"
+
+typedef enum{
+    LEFT = -1,
+    RIGHT = 1,
+} moveDir;
 
 typedef struct {
     int currentMonsterIndex;
@@ -15,6 +21,10 @@ typedef struct {
 
     float lastTickHunger;
     float lastTickHappiness;
+
+    moveDir moveDir;
+    float timeToMove;
+    float lastMove;
 } playerModel;
 
 extern playerModel player;

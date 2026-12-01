@@ -85,7 +85,7 @@ void initGameData(){
     game.screenData.bonusOffsetY = game.screenData.screenheight - (game.screenData.poinCountY * game.screenData.pointPixelSize + (game.screenData.poinCountY + 1) * game.screenData.pointoffset);
     game.screenData.bonusOffsetY /= -2;
 
-    game.renderState = TIME;
+    game.renderState = MAINGAME;
     game.gameTime = (gameTimeRepresentation){0,0,0,0};
 
     for (int x = 0; x < CANVAS_X_SIZE; x++){

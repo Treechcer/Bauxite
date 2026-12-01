@@ -1,5 +1,6 @@
 #include "player.h"
 #include "../data/monsters.h"
+#include "../game/game.h"
 
 playerModel player;
 
@@ -9,6 +10,9 @@ void initPlayer(){
     player.monsterX = 4;
     player.monsterY = 4;
     player.timeWithMonster = 0;
+    player.moveDir = RIGHT;
+    player.timeToMove = 1;
+    player.lastMove = 0;
 }
 
 void monsterEvolve(){
@@ -21,6 +25,7 @@ void playerUpdate(float dt){
     player.timeWithMonster += dt;
     player.lastTickHunger += dt;
     player.lastTickHappiness += dt;
+    player.lastMove += dt;
 
     if (player.timeWithMonster > monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].time){
         player.timeWithMonster = 0;
@@ -33,5 +38,17 @@ void playerUpdate(float dt){
     if (player.lastTickHunger > monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].hungerSpeed){
         player.lastTickHunger = 0;
         player.monsterHunger -= 1;
+    }
+
+    if (player.lastMove >= player.timeToMove){
+        if (player.monsterX + 16 >= CANVAS_X_SIZE){
+            player.moveDir = LEFT;
+        }
+        if (player.monsterX <= 0){
+            player.moveDir = RIGHT;
+        }
+        
+        player.lastMove = 0;
+        player.monsterX += player.moveDir;
     }
 }
