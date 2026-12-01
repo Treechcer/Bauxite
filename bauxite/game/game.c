@@ -88,6 +88,8 @@ void initGameData(){
     game.renderState = MAINGAME;
     game.gameTime = (gameTimeRepresentation){0,0,0,0};
 
+    game.isGamePaused = 0;
+
     for (int x = 0; x < CANVAS_X_SIZE; x++){
         for (int y = 0; y < CANVAS_Y_SIZE; y++){
             game.canvas[x][y] = 0;

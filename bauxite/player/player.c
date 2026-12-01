@@ -17,6 +17,9 @@ void initPlayer(){
 
 void monsterEvolve(){
     if (player.currentTier < TIERTHATSHOULDNEVEHAPPEN - 1){
+        if (player.currentTier == BABY){
+            //animation!
+        }
         player.currentTier++;
     }
 }

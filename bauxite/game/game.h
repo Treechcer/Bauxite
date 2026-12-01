@@ -29,6 +29,7 @@ typedef struct {
     int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
     gameTimeRepresentation gameTime;
     renderState renderState;
+    int isGamePaused;
 } gameData;
 
 extern gameData game;
