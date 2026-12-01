@@ -16,4 +16,10 @@ int playAnim(animation animation, float dt){ //returns 0/1, 1 is returned when a
         animation.currentFrameTime = 0;
         animation.frameIndex++;
     }
+
+    for (int x = 0; x < 16; x++){
+        for (int y = 0; y < 16; y++){
+            
+        }
+    }
 }

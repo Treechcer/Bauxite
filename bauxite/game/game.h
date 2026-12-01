@@ -36,5 +36,7 @@ extern gameData game;
 
 void initGameData();
 void updateGame(float dt);
+void changePixel(int x, int y, int value);
+void drawRect(int x, int y, int w, int h);
 
 #endif  //!__GAME__H__

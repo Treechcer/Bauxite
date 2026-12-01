@@ -15,7 +15,7 @@ typedef struct {
     float currentFrameTime;
     int frameIndex;
     int posX;
-    int posU;
+    int posY;
 } animation;
 
 
