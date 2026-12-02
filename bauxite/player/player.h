@@ -25,6 +25,8 @@ typedef struct {
     moveDir moveDir;
     float timeToMove;
     float lastMove;
+
+    int animationRunIndexMonster;
 } playerModel;
 
 extern playerModel player;

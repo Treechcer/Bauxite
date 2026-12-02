@@ -15,18 +15,25 @@ void initPlayer(){
     player.moveDir = RIGHT;
     player.timeToMove = 1;
     player.lastMove = 0;
+    player.animationRunIndexMonster = -1;
 }
 
 void monsterEvolve(float dt){
     if (player.currentTier < TIERTHATSHOULDNEVEHAPPEN - 1){
         if (player.currentTier == EGG){
-            noGamePauseAnimate(0, dt);
+            player.animationRunIndexMonster = noGamePauseAnimate(0, dt);
         }
         player.currentTier++;
     }
 }
 
 void playerUpdate(float dt){
+    player.animationRunIndexMonster = getAnimationArrayIndex(0);
+
+    if (player.animationRunIndexMonster != -1){
+        return;
+    }
+
     player.timeWithMonster += dt;
     player.lastTickHunger += dt;
     player.lastTickHappiness += dt;

@@ -14,7 +14,7 @@ void initAnimations(){
     }
 
     dynamicFrame frames = {0, 0, 0};
-    frame f = {.frameTime = 0.5, .frame = {
+    frame f = {.frameTime = 1, .frame = {
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, },
@@ -33,7 +33,7 @@ void initAnimations(){
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
     }};
     DYN_PUSH(f, frames)
-    f = (frame){.frameTime = 0.5, .frame = {
+    f = (frame){.frameTime = 1, .frame = {
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, },
@@ -88,14 +88,26 @@ void removeAnimIndex(int animIndex){
     }
 }
 
-void gamePauseAnimate(int animIndex, float dt){
-    registerIndex(animIndex);
-    game.isGamePaused = playAnim(&animations.items[animIndex], dt, animIndex) == 1 ? 0 : 1;
+int getAnimationArrayIndex(int animIndex){
+    for (int i = 0; i < MAX_ANIMATION_PLAYBACK; i++){
+        if (indexAnimationPlaying[i] == animIndex){
+            return i;
+        }
+    }
+
+    return -1;
 }
 
-void noGamePauseAnimate(int animIndex, float dt){
+/*void gamePauseAnimate(int animIndex, float dt){
+    registerIndex(animIndex);
+    game.isGamePaused = playAnim(&animations.items[animIndex], dt, animIndex) == 1 ? 0 : 1;
+}*/
+
+int noGamePauseAnimate(int animIndex, float dt){ //returns index where the anim runs
     registerIndex(animIndex);
     playAnim(&animations.items[animIndex], dt, animIndex);
+
+    return getAnimationArrayIndex(animIndex);
 }
 
 int playAnim(animation *animation, float dt, int animIndex){ //returns 0/1, 1 is returned when animation is finished

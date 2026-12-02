@@ -24,10 +24,11 @@ typedef struct {
 
 STRUCT_DYNAMIC_ARR_MACRO(animation, dynamicAnimation);
 
-void gamePauseAnimate(int animIndex, float dt);
-void noGamePauseAnimate(int animIndex, float dt);
+//void gamePauseAnimate(int animIndex, float dt);
+int noGamePauseAnimate(int animIndex, float dt);
 void initAnimations();
 void runAnim(float dt);
+int getAnimationArrayIndex(int animIndex);
 
 extern dynamicAnimation animations;
 
