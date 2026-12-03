@@ -2,6 +2,10 @@
 
 gcc $(find . -name "*.c") -lraylib -lm -o bauxite/bauxite
 
-./bauxite/bauxite
+cd bauxite
+
+./bauxite
+
+cd ..
 
 rm bauxite/bauxite

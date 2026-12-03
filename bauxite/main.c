@@ -7,6 +7,8 @@
 
 int main(void)
 {
+    InitAudioDevice();
+    
     initGameData();
 
     InitWindow(game.screenData.screenWidth, game.screenData.screenWidth, "Bauxite");

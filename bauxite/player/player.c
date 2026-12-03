@@ -2,6 +2,7 @@
 #include "../data/monsters.h"
 #include "../game/game.h"
 #include "../animations/animation.h"
+#include "../animations/sound.h"
 #include <stdlib.h>
 
 playerModel player;
@@ -22,6 +23,7 @@ void monsterEvolve(float dt){
     if (player.currentTier < TIERTHATSHOULDNEVEHAPPEN - 1){
         if (player.currentTier == EGG){
             player.animationRunIndexMonster = noGamePauseAnimate(0, dt);
+            playSound(allSounds.items[0]);
         }
         player.currentTier++;
     }
