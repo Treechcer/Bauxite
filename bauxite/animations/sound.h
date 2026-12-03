@@ -13,10 +13,19 @@ typedef struct {
     float maxPitch;
 } soundWrap;
 
+typedef struct {
+    float delayTime;
+    float currentTime;
+    int soundWrapIndex;
+    int active;
+} soundQueue;
+
 STRUCT_DYNAMIC_ARR_MACRO(soundWrap, dynamicSoundWrap)
 
 void playSound(soundWrap s);
 void initSound();
+void addToSoundQue(int index, float delay);
+void soundUpdate(float dt);
 
 extern dynamicSoundWrap allSounds;
 

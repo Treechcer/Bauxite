@@ -2,7 +2,10 @@
 #include "sound.h"
 #include <stdlib.h>
 
+#define SOUNDQUEUEMAX 64
+
 dynamicSoundWrap allSounds = {0,0,0};
+soundQueue soundQueueArr[SOUNDQUEUEMAX];
 
 void initSound(){
     soundWrap s = (soundWrap){.currPitch = 1, .maxPitch = 1.25, .minPitch = 0.76, .sound = LoadSound("assets/sound/egg-cracking.wav")};
@@ -17,4 +20,28 @@ float generatePitch(soundWrap s){
 void playSound(soundWrap s){
     SetSoundPitch(s.sound, generatePitch(s));
     PlaySound(s.sound);
+}
+
+void addToSoundQue(int index, float delay){
+    soundQueue sq = (soundQueue){.currentTime = 0, .delayTime = delay, .soundWrapIndex = index, .active = 1};
+
+    for (int i = 0; i < SOUNDQUEUEMAX; i++){
+        if (!soundQueueArr[i].active){
+            soundQueueArr[i] = sq;
+            return;
+        }
+    }
+}
+
+void soundUpdate(float dt){
+    for (int i = 0; i < SOUNDQUEUEMAX; i++){
+        if (soundQueueArr[i].active){
+            soundQueueArr[i].currentTime += dt;
+
+            if (soundQueueArr[i].currentTime >= soundQueueArr[i].delayTime){
+                playSound(allSounds.items[soundQueueArr[i].soundWrapIndex]);
+                soundQueueArr[i].active = 0;
+            }
+        }
+    }
 }
