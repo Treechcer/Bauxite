@@ -1,6 +1,7 @@
 #include "../game/game.h"
 #include "../player/player.h"
 #include "animation.h"
+#include "sound.h"
 #include <stdlib.h>
 
 int playAnim(animation* animation, float dt, int animIndex);
@@ -14,7 +15,7 @@ void initAnimations(){
     }
 
     dynamicFrame frames = {0, 0, 0};
-    frame f = {.frameTime = 0.5, .frame = {
+    frame f = {.frameTime = 0.5, .soundIndex = 0, .frame = {
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, },
@@ -33,7 +34,7 @@ void initAnimations(){
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
     }};
     DYN_PUSH(f, frames)
-    f = (frame){.frameTime = 0.5, .frame = {
+    f = (frame){.frameTime = 0.5, .soundIndex = -1, .frame = {
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, },
         {0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, },
@@ -52,7 +53,7 @@ void initAnimations(){
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, }
     }};
     DYN_PUSH(f, frames)
-    f = (frame){.frameTime = 0.5, .frame = {
+    f = (frame){.frameTime = 0.5, .soundIndex = 0, .frame = {
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, },
         {0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, },
         {0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, },
@@ -134,6 +135,9 @@ int playAnim(animation *animation, float dt, int animIndex){ //returns 0/1, 1 is
     if (animation->currentFrameTime >= animation->frames.items[animation->frameOder[animation->frameIndex]].frameTime){
         animation->currentFrameTime = 0;
         animation->frameIndex++;
+        if (animation->frames.items[animation->frameOder[animation->frameIndex]].soundIndex != -1){
+            addToSoundQue(animation->frames.items[animation->frameOder[animation->frameIndex]].frameTime, 0);
+        } 
 
         if (animation->frameOder[animation->frameIndex] == -1){
             removeAnimIndex(animIndex);

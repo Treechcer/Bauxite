@@ -9,6 +9,7 @@
 typedef struct {
     int frame[16][16]; //will this need to be increased?
     float frameTime;
+    int soundIndex;
 } frame;
 
 STRUCT_DYNAMIC_ARR_MACRO(frame, dynamicFrame);

@@ -23,7 +23,7 @@ void monsterEvolve(float dt){
     if (player.currentTier < TIERTHATSHOULDNEVEHAPPEN - 1){
         if (player.currentTier == EGG){
             player.animationRunIndexMonster = noGamePauseAnimate(0, dt);
-            addToSoundQue(0, 0.4);
+            //addToSoundQue(0, 0.4);
         }
         player.currentTier++;
     }
