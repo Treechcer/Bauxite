@@ -25,6 +25,7 @@ typedef struct {
     moveDir moveDir;
     float timeToMove;
     float lastMove;
+    int stepCount;
 
     int animationRunIndexMonster;
 } playerModel;

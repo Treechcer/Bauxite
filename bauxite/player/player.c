@@ -17,6 +17,7 @@ void initPlayer(){
     player.timeToMove = 1;
     player.lastMove = 0;
     player.animationRunIndexMonster = -1;
+    player.stepCount = 0;
 }
 
 void monsterEvolve(float dt){
@@ -62,7 +63,12 @@ void playerUpdate(float dt){
             player.moveDir = RIGHT;
         }
         
+        player.stepCount++;
         player.lastMove = 0;
         player.monsterX += player.moveDir;
+
+        if (player.stepCount % 2 == 0){
+            addToSoundQue(1, 0);
+        }
     }
 }
