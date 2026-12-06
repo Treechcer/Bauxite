@@ -21,12 +21,13 @@ typedef struct {
     int frameIndex;
     int posX;
     int posY;
+    int canvas;
 } animation;
 
 STRUCT_DYNAMIC_ARR_MACRO(animation, dynamicAnimation);
 
 //void gamePauseAnimate(int animIndex, float dt);
-int noGamePauseAnimate(int animIndex, float dt);
+int noGamePauseAnimate(int animIndex, float dt, int canvas);
 void initAnimations();
 void runAnim(float dt);
 int getAnimationArrayIndex(int animIndex);

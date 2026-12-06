@@ -9,26 +9,28 @@ gameData game;
 void updateGame(float dt){
     timeUpdate(&game.gameTime, dt);
 
-    for (int x = 0; x < CANVAS_X_SIZE; x++){
-        for (int y = 0; y < CANVAS_Y_SIZE; y++){
-            changePixel(x, y, 0);
-        }
-    }
-
-    if (game.renderState == MAINGAME){
-        for (int x = 0; x < MAXCANVAS; x++){
-            for (int y = 0; y < MAXCANVAS; y++){
-                changePixel(x + player.monsterX, y + player.monsterY, monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].canvas[y][x]);
+    for (int canv = 0; canv < MAXCANVASES; canv++){
+        for (int x = 0; x < CANVAS_X_SIZE; x++){
+            for (int y = 0; y < CANVAS_Y_SIZE; y++){
+                changePixel(x, y, 0, canv);
             }
         }
     }
-    else if (game.renderState == TIME) {
+
+    //if (game.renderState == MAINGAME){
+        for (int x = 0; x < MAXCANVAS; x++){
+            for (int y = 0; y < MAXCANVAS; y++){
+                changePixel(x + player.monsterX, y + player.monsterY, monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].canvas[y][x], MAINGAME);
+            }
+        }
+    //}
+    //else if (game.renderState == TIME) {
         int yoffset = (CANVAS_Y_SIZE / 2) - 3;
         int numIndex = (int)game.gameTime.hour / 10;
         int offset = 0;
         for (int x = 0; x < 5; x++){
             for (int y = 0; y < 6; y++){
-                changePixel(x + offset, y + yoffset, font[numIndex][y][x]);
+                changePixel(x + offset, y + yoffset, font[numIndex][y][x], TIME);
             }
         }
 
@@ -36,18 +38,18 @@ void updateGame(float dt){
         offset += 5;
         for (int x = 0; x < 5; x++){
             for (int y = 0; y < 6; y++){
-                changePixel(x + offset, y + yoffset, font[numIndex][y][x]);
+                changePixel(x + offset, y + yoffset, font[numIndex][y][x], TIME);
             }
         }
 
-        drawRect(6 + offset, yoffset, 2, 2);
-        drawRect(6 + offset, 4 + yoffset, 2, 2);
+        drawRect(6 + offset, yoffset, 2, 2, TIME);
+        drawRect(6 + offset, 4 + yoffset, 2, 2, TIME);
 
         numIndex = (int)game.gameTime.minutes / 10;
         offset += 9;
         for (int x = 0; x < 5; x++){
             for (int y = 0; y < 6; y++){
-                changePixel(x + offset, y + yoffset, font[numIndex][y][x]);
+                changePixel(x + offset, y + yoffset, font[numIndex][y][x], TIME);
             }
         }
 
@@ -55,21 +57,21 @@ void updateGame(float dt){
         offset += 5;
         for (int x = 0; x < 5; x++){
             for (int y = 0; y < 6; y++){
-                changePixel(x + offset, y + yoffset, font[numIndex][y][x]);
+                changePixel(x + offset, y + yoffset, font[numIndex][y][x], TIME);
             }
         }
-    }
+    //}
 }
 
-void drawRect(int x, int y, int w, int h){
+void drawRect(int x, int y, int w, int h, int canvas){
     for (int i = 0; i < w; i++){
         for (int j = 0; j < h; j++){
-            changePixel(x + i, y + j, 1);
+            changePixel(x + i, y + j, 1, canvas);
         }
     }
 }
 
-void changePixel(int x, int y, int value){
+void changePixel(int x, int y, int value, int canvasNum){
     if (x < 0 || y < 0){
         return;
     }
@@ -78,7 +80,7 @@ void changePixel(int x, int y, int value){
         return;
     }
 
-    game.canvas[x][y] = value;
+    game.canvas[canvasNum][x][y] = value;
 }
 
 void initGameData(){
@@ -101,10 +103,12 @@ void initGameData(){
     game.gameTime = (gameTimeRepresentation){0,0,0,0};
 
     game.isGamePaused = 0;
-
-    for (int x = 0; x < CANVAS_X_SIZE; x++){
-        for (int y = 0; y < CANVAS_Y_SIZE; y++){
-            changePixel(x, y, 0);
+    game.currentCanvas = 0;
+    for (int canv; canv < MAXCANVASES; canv++) {
+        for (int x = 0; x < CANVAS_X_SIZE; x++){
+            for (int y = 0; y < CANVAS_Y_SIZE; y++){
+                changePixel(x, y, 0, canv);
+            }
         }
     }
     

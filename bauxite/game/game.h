@@ -7,8 +7,9 @@
 #define CANVAS_X_SIZE 24
 #define CANVAS_Y_SIZE 24
 #define CANVAS_DROP_PX 20
+#define MAXCANVASES 5
 
-typedef enum {
+typedef enum { //this also corelates to canvas indexes
     MAINGAME = 0,
     TIME,
 } renderState;
@@ -26,7 +27,8 @@ typedef struct {
         int bonusOffsetX; // does not stack
         int bonusOffsetY;
     } screenData;
-    int canvas[CANVAS_Y_SIZE][CANVAS_X_SIZE];
+    int canvas[MAXCANVASES][CANVAS_Y_SIZE][CANVAS_X_SIZE];
+    int currentCanvas;
     gameTimeRepresentation gameTime;
     renderState renderState;
     int isGamePaused;
@@ -36,7 +38,7 @@ extern gameData game;
 
 void initGameData();
 void updateGame(float dt);
-void changePixel(int x, int y, int value);
-void drawRect(int x, int y, int w, int h);
+void changePixel(int x, int y, int value, int canvasNum);
+void drawRect(int x, int y, int w, int h, int canvas);
 
 #endif  //!__GAME__H__
