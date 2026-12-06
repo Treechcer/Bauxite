@@ -29,6 +29,10 @@ typedef struct {
     } screenData;
     int canvas[MAXCANVASES][CANVAS_Y_SIZE][CANVAS_X_SIZE];
     int currentCanvas;
+    int changingCanvas; //0 - nothing, 1 or -1 where moving
+    int movedByX; //for canvas moving
+    float moveTime;
+    float lastMove;
     gameTimeRepresentation gameTime;
     renderState renderState;
     int isGamePaused;

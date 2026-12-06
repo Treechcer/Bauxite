@@ -10,4 +10,32 @@ void update(float dt){
 
     soundUpdate(dt);
     runAnim(dt);
+
+    //TODO
+    //TEMP SCENE CHANGING!! REWORK INTO PROPER "CONTROLLER" LATER
+
+    if (IsKeyDown(KEY_RIGHT)) {
+        if (game.changingCanvas != 0) {
+            return;
+        }
+
+        if (game.currentCanvas < (MAXCANVASES - 1)){
+            game.changingCanvas = 1;
+        }
+        else{
+            //TODO: play like beep sound?
+        }
+    }
+    if (IsKeyDown(KEY_LEFT)) {
+        if (game.changingCanvas != 0) {
+            return;
+        }
+
+        if (game.currentCanvas > 0){
+            game.changingCanvas = -1;
+        }
+        else{
+            //TODO: play like beep sound?
+        }
+    }
 }
