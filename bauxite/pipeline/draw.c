@@ -23,8 +23,8 @@ void drawDots(){
     else{
         for (int x = 0; x < game.screenData.poinCountX; x++){
             for (int y = 0; y < game.screenData.poinCountY; y++){
-                if (game.movedByX < x){
-                    drawDot(x, y, (game.canvas[game.currentCanvas][x - game.movedByX][y] == 1) ? GRAY : WHITE);
+                if (abs(game.movedByX) < x){
+                    drawDot(x, y, (game.canvas[game.currentCanvas][x - abs(game.movedByX)][y] == 1) ? GRAY : WHITE);
                 }
                 else{
                     drawDot(x, y, (game.canvas[game.currentCanvas + game.changingCanvas][x][y] == 1) ? GRAY : WHITE);

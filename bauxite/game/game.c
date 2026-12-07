@@ -62,7 +62,7 @@ void updateGame(float dt){
         game.lastMove += dt;
         
         if (game.lastMove >= game.moveTime){
-            game.movedByX++;
+            game.movedByX+=game.changingCanvas;
             game.lastMove = 0;
         }
 
@@ -72,7 +72,8 @@ void updateGame(float dt){
             game.changingCanvas = 0;
         }
         
-        if (game.movedByX < 0){
+        if (game.movedByX < -CANVAS_X_SIZE){
+            game.currentCanvas+=game.changingCanvas;
             game.movedByX = 0;
             game.changingCanvas = 0;
         }
