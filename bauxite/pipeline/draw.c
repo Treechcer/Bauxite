@@ -13,22 +13,16 @@ void drawDot(int x, int y, Color col){
 }
 
 void drawDots(){
-    if (game.changingCanvas == 0){
-        for (int x = 0; x < game.screenData.poinCountX; x++){
-            for (int y = 0; y < game.screenData.poinCountY; y++){
+    for (int x = 0; x < game.screenData.poinCountX; x++){
+        for (int y = 0; y < game.screenData.poinCountY; y++){
+            if (game.changingCanvas == 0){
                 drawDot(x, y, (game.canvas[game.currentCanvas][x][y] == 1) ? GRAY : WHITE);
             }
-        }
-    }
-    else{
-        for (int x = 0; x < game.screenData.poinCountX; x++){
-            for (int y = 0; y < game.screenData.poinCountY; y++){
-                if (abs(game.movedByX) < x){
-                    drawDot(x, y, (game.canvas[game.currentCanvas][x - abs(game.movedByX)][y] == 1) ? GRAY : WHITE);
-                }
-                else{
-                    drawDot(x, y, (game.canvas[game.currentCanvas + game.changingCanvas][x][y] == 1) ? GRAY : WHITE);
-                }
+            else if (abs(game.movedByX) <= x){
+                drawDot(x, y, (game.canvas[game.currentCanvas][x - abs(game.movedByX)][y] == 1) ? GRAY : WHITE);
+            }
+            else{
+                drawDot(x, y, (game.canvas[game.currentCanvas + game.changingCanvas][x][y] == 1) ? GRAY : WHITE);
             }
         }
     }
