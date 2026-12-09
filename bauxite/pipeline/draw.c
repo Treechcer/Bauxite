@@ -26,12 +26,6 @@ void drawDots(){
             }
         }
     }
-
-    //for (int x = 0; x < MAXCANVAS; x++){
-    //    for (int y = 0; y < MAXCANVAS; y++){
-    //        drawDot(x + player.monsterX, y + player.monsterY, (monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].canvas[y][x] == 1) ? GRAY : WHITE);
-    //    }
-    //}
 }
 
 void draw(){
