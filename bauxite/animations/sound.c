@@ -13,6 +13,9 @@ void initSound(){
 
     s = (soundWrap){.currPitch = 1, .maxPitch = 2, .minPitch = 0.50, .sound = LoadSound("assets/sound/step.wav")};
     DYN_PUSH(s, allSounds);
+
+    s = (soundWrap){.currPitch = 1, .maxPitch = 2, .minPitch = 0.50, .sound = LoadSound("assets/sound/incorrect.wav")};
+    DYN_PUSH(s, allSounds);
 }
 
 float generatePitch(soundWrap s){

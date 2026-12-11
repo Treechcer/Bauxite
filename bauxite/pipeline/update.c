@@ -23,7 +23,8 @@ void update(float dt){
             game.changingCanvas = 1;
         }
         else{
-            //TODO: play like beep sound?
+            //add delay?
+            addToSoundQue(2, 0);
         }
     }
     if (IsKeyDown(KEY_LEFT)) {
@@ -35,7 +36,8 @@ void update(float dt){
             game.changingCanvas = -1;
         }
         else{
-            //TODO: play like beep sound?
+            //add delay?
+            addToSoundQue(2, 0);
         }
     }
 }

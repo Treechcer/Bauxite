@@ -11,6 +11,7 @@
 
 typedef enum { //this also corelates to canvas indexes
     MAINGAME = 0,
+    STATS,
     TIME,
 } renderState;
 
