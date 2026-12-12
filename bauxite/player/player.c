@@ -18,6 +18,7 @@ void initPlayer(){
     player.lastMove = 0;
     player.animationRunIndexMonster = -1;
     player.stepCount = 0;
+    player.monsterHunger = 3;
 }
 
 void monsterEvolve(float dt){

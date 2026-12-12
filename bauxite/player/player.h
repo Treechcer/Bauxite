@@ -16,8 +16,8 @@ typedef struct {
     int monsterX;
     int monsterY;
     float timeWithMonster;
-    int monsterHappiness;
-    int monsterHunger;
+    int monsterHappiness; //MAX = 4?
+    int monsterHunger; //MAX = 4?
 
     float lastTickHunger;
     float lastTickHappiness;
