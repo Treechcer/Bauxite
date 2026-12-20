@@ -5,6 +5,7 @@
 #include "../animations/animation.h"
 #include "../animations/sound.h"
 #include "../animations/sprites.h"
+#include "../libs/keyboard.h"
 
 void load(){
     initMonsters();
@@ -12,4 +13,5 @@ void load(){
     initAnimations();
     initSound();
     initSprites();
+    initKeyboard();
 }
