@@ -62,8 +62,13 @@ void updateGame(float dt){
     offset = 0, yoffset = 0;
 
     for (int img = 0; img < 4; img++){
-        int index = img > player.monsterHunger;
+        int index = (img > player.monsterHunger)?SPRITE_FOOD_EMPTY:SPRITE_FOOD_FULL;
         drawSprite(index, STATS, img * 6, 2);
+    }
+
+    for (int img = 0; img < 4; img++){
+        int index = (img > player.monsterHunger)?SPRITE_HEALTH_EMPTY:SPRITE_HEALTH_FULL;
+        drawSprite(index, STATS, img * 6, 8);
     }
 
     if (game.changingCanvas != 0){
@@ -106,6 +111,14 @@ void changePixel(int x, int y, int value, int canvasNum){
     }
 
     game.canvas[canvasNum][x][y] = value;
+}
+
+void softPixelChange(int x, int y, int value, int canvasNum){
+    if (value == 0){
+        return;
+    }
+
+    changePixel(x, y, value, canvasNum);
 }
 
 void initGameData(){
