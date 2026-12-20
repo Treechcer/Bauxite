@@ -18,7 +18,7 @@ void initPlayer(){
     player.lastMove = 0;
     player.animationRunIndexMonster = -1;
     player.stepCount = 0;
-    player.monsterHunger = 3;
+    player.monsterHunger = 4;
 }
 
 void monsterEvolve(float dt){
@@ -52,6 +52,7 @@ void playerUpdate(float dt){
         player.monsterHappiness -= 1;
     }
     if (player.lastTickHunger > monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].hungerSpeed){
+        //printf("%f %i\n", player.lastTickHunger, player.monsterHunger);
         player.lastTickHunger = 0;
         player.monsterHunger -= 1;
     }
