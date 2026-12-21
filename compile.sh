@@ -1,6 +1,6 @@
 #TODO?: do this in make
 
-gcc $(find . -name "*.c") -lraylib -lm -o bauxite/bauxite
+gcc $(find . -name "*.c") -g -lraylib -lm -o bauxite/bauxite
 
 cd bauxite
 

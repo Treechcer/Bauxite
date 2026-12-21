@@ -2,10 +2,22 @@
 #define __KEYBOARD__H__
 
 #define GET_KEY_ACTION(ENUM) keyboardController.actions[ENUM].active
+#define GET_KEY(ENUM) keyboardController.actions[ENUM]
 
 typedef enum {
     KEY_GOLEFT = 0,
     KEY_GORIGHT,
+    //idk how many scenes will be needed
+    KEY_GOSCENE0,
+    KEY_GOSCENE1,
+    KEY_GOSCENE2,
+    KEY_GOSCENE3,
+    KEY_GOSCENE4,
+    KEY_GOSCENE5,
+    KEY_GOSCENE6,
+    KEY_GOSCENE7,
+    KEY_GOSCENE8,
+    KEY_GOSCENE9,
     KEY_COUNT,
 } keyNames;
 
@@ -15,7 +27,7 @@ typedef struct {
 } action;
 
 typedef struct {
-    action actions[10];
+    action actions[32];
 } keyboardControllerS;
 
 void initKeyboard();

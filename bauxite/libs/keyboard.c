@@ -6,10 +6,23 @@
 keyboardControllerS keyboardController;
 
 void initKeyboard(){
-    keyboardController.actions[KEY_GOLEFT].key = KEY_LEFT;
-    keyboardController.actions[KEY_GOLEFT].active = 0;
-    keyboardController.actions[KEY_GORIGHT].key = KEY_RIGHT;
-    keyboardController.actions[KEY_GORIGHT].active = 0;
+    GET_KEY(KEY_GOLEFT).key = KEY_LEFT;
+    GET_KEY(KEY_GORIGHT).key = KEY_RIGHT;
+
+    GET_KEY(KEY_GOSCENE0).key = KEY_ONE;
+    GET_KEY(KEY_GOSCENE1).key = KEY_TWO;
+    GET_KEY(KEY_GOSCENE2).key = KEY_THREE;
+    GET_KEY(KEY_GOSCENE3).key = KEY_FOUR;
+    GET_KEY(KEY_GOSCENE4).key = KEY_FIVE;
+    GET_KEY(KEY_GOSCENE5).key = KEY_SIX;
+    GET_KEY(KEY_GOSCENE6).key = KEY_SEVEN;
+    GET_KEY(KEY_GOSCENE7).key = KEY_EIGHT;
+    GET_KEY(KEY_GOSCENE8).key = KEY_NINE;
+    GET_KEY(KEY_GOSCENE9).key = KEY_ZERO;
+
+    for (int i = 0; i < KEY_COUNT; i++){
+        GET_KEY(i).active = 0;
+    }
 }
 
 void updateKeys(){
@@ -35,6 +48,16 @@ void reactToPress(float dt){
         else{
             //add delay? till next
             addToSoundQue(2, 0);
+        }
+    }
+
+    for (int i = KEY_GOSCENE0; i <= KEY_GOSCENE9; i++){
+        if (GET_KEY_ACTION(i)){
+            //TODO: finish this, this has to SOMEHOW be redone (how "game.changingCanvas" works)
+            
+            //game.changingCanvas = (1 + i - KEY_GOSCENE1);
+            //printf("%i:\n", game.changingCanvas);
+            break;
         }
     }
 }
