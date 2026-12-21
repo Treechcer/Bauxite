@@ -33,8 +33,8 @@ void updateKeys(){
 
 void reactToPress(float dt){
     if (GET_KEY_ACTION(KEY_GORIGHT)) {
-        if (game.currentCanvas < (MAXCANVASES - 1) && !(game.changingCanvas != 0)){
-            game.changingCanvas = 1;
+        if (game.currentCanvas < (MAXCANVASES - 1) && !(game.changingCanvas != -1)){
+            game.changingCanvas = game.currentCanvas + 1;
         }
         else{
             //add delay? till next
@@ -42,8 +42,8 @@ void reactToPress(float dt){
         }
     }
     if (GET_KEY_ACTION(KEY_GOLEFT)) {
-        if (game.currentCanvas > 0 && !(game.changingCanvas != 0)){
-            game.changingCanvas = -1;
+        if (game.currentCanvas > 0 && !(game.changingCanvas != -1)){
+            game.changingCanvas = game.currentCanvas - 1;
         }
         else{
             //add delay? till next
@@ -52,11 +52,11 @@ void reactToPress(float dt){
     }
 
     for (int i = KEY_GOSCENE0; i <= KEY_GOSCENE9; i++){
-        if (GET_KEY_ACTION(i)){
+        if (GET_KEY_ACTION(i) && !(game.changingCanvas != -1)){
             //TODO: finish this, this has to SOMEHOW be redone (how "game.changingCanvas" works)
             
-            //game.changingCanvas = (1 + i - KEY_GOSCENE1);
-            //printf("%i:\n", game.changingCanvas);
+            game.changingCanvas = (1 + i - KEY_GOSCENE1);
+            game.changingCanvas = (game.changingCanvas == game.currentCanvas)?-1:game.changingCanvas;
             break;
         }
     }

@@ -71,24 +71,24 @@ void updateGame(float dt){
         drawSprite(index, STATS, img * 6, 8);
     }
 
-    if (game.changingCanvas != 0){
+    if (game.changingCanvas != -1){
         game.lastMove += dt;
         
         if (game.lastMove >= game.moveTime){
-            game.movedByX+=game.changingCanvas;
+            game.movedByX+=CANVAS_MV_SPEED;
             game.lastMove = 0;
         }
 
         if (game.movedByX > CANVAS_X_SIZE){
-            game.currentCanvas+=game.changingCanvas;
+            game.currentCanvas=game.changingCanvas;
             game.movedByX = 0;
-            game.changingCanvas = 0;
+            game.changingCanvas = -1;
         }
         
         if (game.movedByX < -CANVAS_X_SIZE){
-            game.currentCanvas+=game.changingCanvas;
+            game.currentCanvas=game.changingCanvas;
             game.movedByX = 0;
-            game.changingCanvas = 0;
+            game.changingCanvas = -1;
         }
     }
 }
@@ -140,7 +140,7 @@ void initGameData(){
     game.renderState = MAINGAME;
     game.gameTime = (gameTimeRepresentation){0,0,0,0};
 
-    game.changingCanvas = 0;
+    game.changingCanvas = -1;
     game.movedByX = 0;
     game.lastMove = 0;
     game.moveTime = 0.04;

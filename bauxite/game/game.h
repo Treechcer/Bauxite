@@ -7,7 +7,8 @@
 #define CANVAS_X_SIZE 24
 #define CANVAS_Y_SIZE 24
 #define CANVAS_DROP_PX 20
-#define MAXCANVASES 5
+#define MAXCANVASES 10 //this should be changed when canvas number will be known
+#define CANVAS_MV_SPEED 2
 
 typedef enum { //this also corelates to canvas indexes
     MAINGAME = 0,
