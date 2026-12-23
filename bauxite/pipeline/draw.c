@@ -4,6 +4,7 @@
 #include "../game/game.h"
 #include "../data/monsters.h"
 #include "../player/player.h"
+#include "../UI/button.h"
 
 void drawDot(int x, int y, Color col){
     if (x < 0 || y < 0 || x > CANVAS_X_SIZE || y > CANVAS_Y_SIZE){
@@ -32,6 +33,7 @@ void draw(){
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
+    drawButton();
     drawDots();
 
     EndDrawing();

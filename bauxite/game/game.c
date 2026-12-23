@@ -8,6 +8,7 @@
 gameData game;
 
 void updateGame(float dt){
+    //TODO: change position to draw for draw updates!
     timeUpdate(&game.gameTime, dt);
 
     for (int canv = 0; canv < MAXCANVASES; canv++){
@@ -40,8 +41,8 @@ void updateGame(float dt){
         }
     }
 
-    drawRect(6 + offset, yoffset, 2, 2, TIME);
-    drawRect(6 + offset, 4 + yoffset, 2, 2, TIME);
+    drawRect(6 + offset, yoffset, 2, 2, TIME, 1);
+    drawRect(6 + offset, 4 + yoffset, 2, 2, TIME, 1);
 
     numIndex = (int)game.gameTime.minutes / 10;
     offset += 9;
@@ -93,10 +94,12 @@ void updateGame(float dt){
     }
 }
 
-void drawRect(int x, int y, int w, int h, int canvas){
+void drawRect(int x, int y, int w, int h, int canvas, int fill){
     for (int i = 0; i < w; i++){
         for (int j = 0; j < h; j++){
-            changePixel(x + i, y + j, 1, canvas);
+            if ((fill == 0 && (i == 0 || i == w - 1 || j == 0 || j == h - 1)) || (fill == 1)){
+                changePixel(x + i, y + j, 1, canvas);
+            }
         }
     }
 }

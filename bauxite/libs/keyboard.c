@@ -20,6 +20,10 @@ void initKeyboard(){
     GET_KEY(KEY_GOSCENE8).key = KEY_NINE;
     GET_KEY(KEY_GOSCENE9).key = KEY_ZERO;
 
+    GET_KEY(KEY_SWITCHBUTTONPOSUP).key = KEY_UP;
+    GET_KEY(KEY_SWITCHBUTTONPOSDOWN).key = KEY_DOWN;
+    GET_KEY(KEY_CONFIRMBUTTON).key = KEY_ENTER;
+
     for (int i = 0; i < KEY_COUNT; i++){
         GET_KEY(i).active = 0;
     }
@@ -37,7 +41,6 @@ void reactToPress(float dt){
             game.changingCanvas = game.currentCanvas + 1;
         }
         else{
-            //add delay? till next
             addToSoundQue(2, 0);
         }
     }
@@ -46,7 +49,6 @@ void reactToPress(float dt){
             game.changingCanvas = game.currentCanvas - 1;
         }
         else{
-            //add delay? till next
             addToSoundQue(2, 0);
         }
     }

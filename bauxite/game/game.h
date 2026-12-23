@@ -45,7 +45,7 @@ extern gameData game;
 void initGameData();
 void updateGame(float dt);
 void changePixel(int x, int y, int value, int canvasNum);
-void drawRect(int x, int y, int w, int h, int canvas);
+void drawRect(int x, int y, int w, int h, int canvas, int fill);
 void softPixelChange(int x, int y, int value, int canvasNum);
 
 #endif  //!__GAME__H__
