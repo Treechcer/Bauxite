@@ -96,16 +96,10 @@ void reactToPress(float dt){
                             g_buttons.items[i].isActive = 1;
                         }
                         else if (j + dir < 0 || (dir == -1 && canvas != g_buttons.items[j].canvas)){
-                            int last;
-                            for (last = j; last < g_buttons.count; last++){
-                                if (canvas != g_buttons.items[last].canvas){
-                                    break;
-                                }
+                            int last = i;
+                            for (int k = i; k < g_buttons.count && g_buttons.items[k].canvas == canvas; k++) {
+                                last = k;
                             }
-                            last -= 1;
-                            
-                            //TODO: why not work???????
-
                             g_buttons.items[j].isActive = 0;
                             g_buttons.items[last].isActive = 1;
                         }
@@ -117,6 +111,7 @@ void reactToPress(float dt){
                         break;
                     }
                 }
+                break; // Stop searching once the current canvas has been processed
             }
             else{
                 //no button on current canvas
