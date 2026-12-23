@@ -15,6 +15,7 @@ typedef struct {
     int h;
     int canvas;
     int spriteIndex; //used to draw inside
+    int isActive;
     buttonAction buttonAction;
 } button;
 

@@ -5,7 +5,7 @@
 #include "../libs/keyboard.h"
 
 void update(float dt){
-    updateKeys();
+    updateKeys(dt);
     reactToPress(dt);
 
     updateGame(dt);

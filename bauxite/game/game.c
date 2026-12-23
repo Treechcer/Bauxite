@@ -41,8 +41,8 @@ void updateGame(float dt){
         }
     }
 
-    drawRect(6 + offset, yoffset, 2, 2, TIME, 1);
-    drawRect(6 + offset, 4 + yoffset, 2, 2, TIME, 1);
+    drawRect(6 + offset, yoffset, 2, 2, TIME, 1, 0);
+    drawRect(6 + offset, 4 + yoffset, 2, 2, TIME, 1, 0);
 
     numIndex = (int)game.gameTime.minutes / 10;
     offset += 9;
@@ -94,10 +94,13 @@ void updateGame(float dt){
     }
 }
 
-void drawRect(int x, int y, int w, int h, int canvas, int fill){
+void drawRect(int x, int y, int w, int h, int canvas, int fill, rectRenderType render){
     for (int i = 0; i < w; i++){
         for (int j = 0; j < h; j++){
             if ((fill == 0 && (i == 0 || i == w - 1 || j == 0 || j == h - 1)) || (fill == 1)){
+                if (render == RECT_CHECKERBOARD && (i + j) % 2 == 1){
+                    continue;
+                }
                 changePixel(x + i, y + j, 1, canvas);
             }
         }

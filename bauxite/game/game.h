@@ -42,10 +42,15 @@ typedef struct {
 
 extern gameData game;
 
+typedef enum {
+    RECT_NOTHING = 0,
+    RECT_CHECKERBOARD,
+} rectRenderType;
+
 void initGameData();
 void updateGame(float dt);
 void changePixel(int x, int y, int value, int canvasNum);
-void drawRect(int x, int y, int w, int h, int canvas, int fill);
+void drawRect(int x, int y, int w, int h, int canvas, int fill, rectRenderType render);
 void softPixelChange(int x, int y, int value, int canvasNum);
 
 #endif  //!__GAME__H__

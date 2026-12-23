@@ -29,6 +29,8 @@ typedef enum {
 typedef struct {
     int key;
     int active;
+    float cooldown;
+    float lastPress;
 } action;
 
 typedef struct {
@@ -36,7 +38,7 @@ typedef struct {
 } keyboardControllerS;
 
 void initKeyboard();
-void updateKeys();
+void updateKeys(float dt);
 void reactToPress(float dt);
 
 extern keyboardControllerS keyboard; //later should be possible to change keys in settings

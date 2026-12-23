@@ -2,6 +2,8 @@
 #include "raylib.h"
 #include "../game/game.h"
 #include "../animations/sound.h"
+#include "../UI/button.h"
+#include "../game/game.h"
 
 keyboardControllerS keyboardController;
 
@@ -26,12 +28,27 @@ void initKeyboard(){
 
     for (int i = 0; i < KEY_COUNT; i++){
         GET_KEY(i).active = 0;
+        GET_KEY(i).lastPress = 9999;
+        GET_KEY(i).cooldown = 0;
     }
+
+
+    GET_KEY(KEY_SWITCHBUTTONPOSUP).cooldown = 0.3;
+    GET_KEY(KEY_SWITCHBUTTONPOSDOWN).cooldown = 0.3;
 }
 
-void updateKeys(){
+void updateKeys(float dt){
     for (int i = 0; i < KEY_COUNT; i++){
-        keyboardController.actions[i].active = IsKeyDown(keyboardController.actions[i].key);
+        GET_KEY(i).lastPress += dt;
+        if (GET_KEY(i).lastPress >= GET_KEY(i).cooldown){
+            GET_KEY(i).active = IsKeyDown(GET_KEY(i).key);
+            if (GET_KEY(i).active){
+                GET_KEY(i).lastPress = 0;
+            }
+        }
+        else{
+            GET_KEY(i).active = 0;
+        }
     }
 }
 
@@ -60,6 +77,51 @@ void reactToPress(float dt){
             game.changingCanvas = (1 + i - KEY_GOSCENE1);
             game.changingCanvas = (game.changingCanvas == game.currentCanvas)?-1:game.changingCanvas;
             break;
+        }
+    }
+
+    if (GET_KEY_ACTION(KEY_SWITCHBUTTONPOSUP) || GET_KEY_ACTION(KEY_SWITCHBUTTONPOSDOWN)){
+        int dir = (GET_KEY_ACTION(KEY_SWITCHBUTTONPOSUP) == 1) ? -1 : 1;
+        int canvas = game.currentCanvas;
+
+        for (int i = 0; i < g_buttons.count; i++){
+            if (g_buttons.items[i].canvas < canvas){
+                continue;
+            }
+            else if (g_buttons.items[i].canvas == canvas) {
+                for (int j = i; j < g_buttons.count; j++){
+                    if (g_buttons.items[j].isActive){
+                        if (1 + j + dir > g_buttons.count || (dir == 1 && canvas != g_buttons.items[j].canvas)){
+                            g_buttons.items[j].isActive = 0;
+                            g_buttons.items[i].isActive = 1;
+                        }
+                        else if (j + dir < 0 || (dir == -1 && canvas != g_buttons.items[j].canvas)){
+                            int last;
+                            for (last = j; last < g_buttons.count; last++){
+                                if (canvas != g_buttons.items[last].canvas){
+                                    break;
+                                }
+                            }
+                            last -= 1;
+                            
+                            //TODO: why not work???????
+
+                            g_buttons.items[j].isActive = 0;
+                            g_buttons.items[last].isActive = 1;
+                        }
+                        else if (g_buttons.items[j + dir].canvas == canvas){
+                            g_buttons.items[j].isActive = 0;
+                            g_buttons.items[j + dir].isActive = 1;
+                        }
+
+                        break;
+                    }
+                }
+            }
+            else{
+                //no button on current canvas
+                break;
+            }
         }
     }
 }
