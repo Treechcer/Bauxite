@@ -4,6 +4,13 @@
 #include "../libs/dynamicArrays.h"
 #define MAXCANVAS 16
 
+typedef enum { //This will be used for breeding later? (to choose from combiantions valid descendent)
+    ELEMENT_FIRE = 1,
+    ELEMENT_WIND,
+    ELEMENT_GROUND,
+    ELEMENT_COUNT,
+} ElementType;
+
 typedef enum {
     EGG = 0,
     BABY,
@@ -14,6 +21,7 @@ typedef enum {
 
 typedef struct {
     monsterTier monsterTier;
+    ElementType elementType;
     int canvas[MAXCANVAS][MAXCANVAS];
     float time;
     float hungerSpeed; //seconds per tick down

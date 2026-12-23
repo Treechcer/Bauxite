@@ -8,13 +8,14 @@ dynamicSoundWrap allSounds = {0,0,0};
 soundQueue soundQueueArr[SOUNDQUEUEMAX];
 
 void initSound(){
-    soundWrap s = (soundWrap){.currPitch = 1, .maxPitch = 1.25, .minPitch = 0.76, .sound = LoadSound("assets/sound/egg-cracking.wav")};
+    int id = 0;
+    soundWrap s = (soundWrap){.currPitch = 1, .maxPitch = 1.25, .minPitch = 0.76, .sound = LoadSound("assets/sound/egg-cracking.wav"), .canOverlap = 0, .identifier = id++};
     DYN_PUSH(s, allSounds);
 
-    s = (soundWrap){.currPitch = 1, .maxPitch = 2, .minPitch = 0.50, .sound = LoadSound("assets/sound/step.wav")};
+    s = (soundWrap){.currPitch = 1, .maxPitch = 2, .minPitch = 0.50, .sound = LoadSound("assets/sound/step.wav"), .canOverlap = 0, .identifier = id++};
     DYN_PUSH(s, allSounds);
 
-    s = (soundWrap){.currPitch = 1, .maxPitch = 2, .minPitch = 0.50, .sound = LoadSound("assets/sound/incorrect.wav")};
+    s = (soundWrap){.currPitch = 1, .maxPitch = 2, .minPitch = 0.50, .sound = LoadSound("assets/sound/incorrect.wav"), .canOverlap = 0, .identifier = id++};
     DYN_PUSH(s, allSounds);
 }
 
@@ -46,6 +47,9 @@ void soundUpdate(float dt){
             soundQueueArr[i].currentTime += dt;
 
             if (soundQueueArr[i].currentTime >= soundQueueArr[i].delayTime){
+                if (allSounds.items[soundQueueArr[i].soundWrapIndex].canOverlap == 0 && IsSoundPlaying(allSounds.items[soundQueueArr[i].soundWrapIndex].sound)){
+                    return;
+                }
                 playSound(allSounds.items[soundQueueArr[i].soundWrapIndex]);
                 soundQueueArr[i].active = 0;
             }

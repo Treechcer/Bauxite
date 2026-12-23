@@ -3,7 +3,6 @@
 
 #include "raylib.h"
 #include "../libs/dynamicArrays.h"
-#
 
 typedef struct {
     Sound sound;
@@ -11,6 +10,9 @@ typedef struct {
 
     float minPitch;
     float maxPitch;
+
+    int identifier;
+    int canOverlap;
 } soundWrap;
 
 typedef struct {
