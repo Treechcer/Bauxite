@@ -19,11 +19,16 @@ void updateGame(float dt){
         }
     }
 
+    /*
     for (int x = 0; x < MAXCANVAS; x++){
         for (int y = 0; y < MAXCANVAS; y++){
             changePixel(x + player.monsterX, y + player.monsterY, monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].canvas[y][x], MAINGAME);
         }
     }
+    */
+
+    drawSprite(monsters.items[player.currentMonsterIndex].dynamicPart.items[player.currentTier].canvas, MAINGAME, player.monsterX, player.monsterY);
+
     int yoffset = (CANVAS_Y_SIZE / 2) - 3;
     int numIndex = (int)game.gameTime.hour / 10;
     int offset = 0;

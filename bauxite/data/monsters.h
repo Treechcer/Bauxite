@@ -22,7 +22,7 @@ typedef enum {
 typedef struct {
     monsterTier monsterTier;
     ElementType elementType;
-    int canvas[MAXCANVAS][MAXCANVAS];
+    int canvas;//[MAXCANVAS][MAXCANVAS]; //index of sprite
     float time;
     float hungerSpeed; //seconds per tick down
     float happinessSpeed;

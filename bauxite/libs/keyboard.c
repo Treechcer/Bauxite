@@ -100,6 +100,7 @@ void reactToPress(float dt){
                             for (int k = i; k < g_buttons.count && g_buttons.items[k].canvas == canvas; k++) {
                                 last = k;
                             }
+                            
                             g_buttons.items[j].isActive = 0;
                             g_buttons.items[last].isActive = 1;
                         }
