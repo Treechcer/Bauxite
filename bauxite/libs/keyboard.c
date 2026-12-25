@@ -95,13 +95,24 @@ void reactToPress(float dt){
             else if (g_buttons.items[i].canvas == canvas) {
                 for (int j = i; j < g_buttons.count; j++){
                     if (g_buttons.items[j].isActive){
-                        if (1 + j + dir > g_buttons.count || (dir == 1 && canvas != g_buttons.items[j].canvas)){
+                        if (1 + j + dir > g_buttons.count || (dir == 1 && canvas != g_buttons.items[j].canvas && g_buttons.items[j].isUsed)){
+                            int first = i;
+                            for (int k = i; k >= 0 && g_buttons.items[k].canvas == canvas; k--) {
+                                if (g_buttons.items[k].isUsed == 0){ 
+                                    continue;
+                                }
+                                first = k;
+                            }
+
                             g_buttons.items[j].isActive = 0;
-                            g_buttons.items[i].isActive = 1;
+                            g_buttons.items[first].isActive = 1;
                         }
-                        else if (j + dir < 0 || (dir == -1 && canvas != g_buttons.items[j].canvas)){
+                        else if (j + dir < 0 || (dir == -1 && canvas != g_buttons.items[j].canvas && g_buttons.items[j].isUsed)){
                             int last = i;
                             for (int k = i; k < g_buttons.count && g_buttons.items[k].canvas == canvas; k++) {
+                                if (g_buttons.items[k].isUsed == 0){ 
+                                    continue;
+                                }
                                 last = k;
                             }
 
@@ -109,8 +120,17 @@ void reactToPress(float dt){
                             g_buttons.items[last].isActive = 1;
                         }
                         else if (g_buttons.items[j + dir].canvas == canvas){
+                            int next = j + dir;
+                            if (g_buttons.items[next].isUsed == 0){
+                                for (int k = i; k < g_buttons.count && g_buttons.items[k].canvas == canvas; k++) {
+                                    if (g_buttons.items[k].isUsed == 1){
+                                        next = k;
+                                        break;
+                                    }
+                                }
+                            }
                             g_buttons.items[j].isActive = 0;
-                            g_buttons.items[j + dir].isActive = 1;
+                            g_buttons.items[next].isActive = 1;
                         }
 
                         break;
@@ -128,7 +148,7 @@ void reactToPress(float dt){
     if (GET_KEY_ACTION(KEY_CONFIRMBUTTON)){
         for (int i = 0; i < g_buttons.count; i++){
             if (g_buttons.items[i].canvas == game.currentCanvas && g_buttons.items[i].isActive){
-
+                //Work with button actions, use "dynamic" canvases
             }
         }
     }
