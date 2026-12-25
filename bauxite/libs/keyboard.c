@@ -100,7 +100,7 @@ void reactToPress(float dt){
                             for (int k = i; k < g_buttons.count && g_buttons.items[k].canvas == canvas; k++) {
                                 last = k;
                             }
-                            
+
                             g_buttons.items[j].isActive = 0;
                             g_buttons.items[last].isActive = 1;
                         }
@@ -117,6 +117,14 @@ void reactToPress(float dt){
             else{
                 //no button on current canvas
                 break;
+            }
+        }
+    }
+
+    if (GET_KEY_ACTION(KEY_CONFIRMBUTTON)){
+        for (int i = 0; i < g_buttons.count; i++){
+            if (g_buttons.items[i].canvas == game.currentCanvas && g_buttons.items[i].isActive){
+
             }
         }
     }
