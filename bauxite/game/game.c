@@ -117,7 +117,7 @@ void changePixel(int x, int y, int value, int canvasNum){
         return;
     }
 
-    if (x > CANVAS_X_SIZE || y > CANVAS_Y_SIZE){
+    if (x >= CANVAS_X_SIZE || y >= CANVAS_Y_SIZE){
         return;
     }
 

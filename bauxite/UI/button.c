@@ -7,15 +7,15 @@ dynamicButton g_buttons = {0,0,0};
 
 void initButton(){
     //ordered by canvas and then by position
-    button b = (button){.canvas = 3, .h = 8, .w = 9, .x = 1, .y = 1, .spriteIndex = 1, .isActive = 1, .isUsed = 1};
+    button b = (button){.canvas = ANIMALCARE, .h = 8, .w = 9, .x = 1, .y = 1, .spriteIndex = 1, .isActive = 1, .isUsed = 1};
     DYN_PUSH(b, g_buttons);
 
-    b = (button){.canvas = 3, .h = 8, .w = 9, .x = 1, .y = 11, .spriteIndex = 3, .isActive = 0, .isUsed = 1};
+    b = (button){.canvas = ANIMALCARE, .h = 8, .w = 9, .x = 1, .y = 11, .spriteIndex = 3, .isActive = 0, .isUsed = 1};
     DYN_PUSH(b, g_buttons);
 
     //temp invisible button
 
-    b = (button){.canvas = 3, .h = 8, .w = 9, .x = 15, .y = 11, .spriteIndex = 3, .isActive = 0, .isUsed = 0};
+    b = (button){.canvas = ANIMALCARE, .h = 8, .w = 9, .x = 15, .y = 11, .spriteIndex = 3, .isActive = 0, .isUsed = 0};
     DYN_PUSH(b, g_buttons);
 }
 
