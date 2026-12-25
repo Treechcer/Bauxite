@@ -47,7 +47,8 @@ void soundUpdate(float dt){
             soundQueueArr[i].currentTime += dt;
 
             if (soundQueueArr[i].currentTime >= soundQueueArr[i].delayTime){
-                if (allSounds.items[soundQueueArr[i].soundWrapIndex].canOverlap == 0 && IsSoundPlaying(allSounds.items[soundQueueArr[i].soundWrapIndex].sound)){
+                if (allSounds.items[soundQueueArr[i].soundWrapIndex].canOverlap == 0 && IsSoundPlaying(allSounds.items[soundQueueArr[i].soundWrapIndex].sound) == 1){
+                    soundQueueArr[i].active = 0;
                     return;
                 }
                 playSound(allSounds.items[soundQueueArr[i].soundWrapIndex]);

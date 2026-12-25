@@ -58,7 +58,9 @@ void reactToPress(float dt){
             game.changingCanvas = game.currentCanvas + 1;
         }
         else{
-            addToSoundQue(2, 0);
+            if (game.changingCanvas == -1){
+                addToSoundQue(2, 0);
+            }
         }
     }
     if (GET_KEY_ACTION(KEY_GOLEFT)) {
@@ -66,7 +68,9 @@ void reactToPress(float dt){
             game.changingCanvas = game.currentCanvas - 1;
         }
         else{
-            addToSoundQue(2, 0);
+            if (game.changingCanvas == -1){
+                addToSoundQue(2, 0);
+            }
         }
     }
 
